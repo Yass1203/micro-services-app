@@ -1,6 +1,4 @@
 package org.example.billingservice.entities;
-
-
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -25,4 +23,12 @@ public class Bill {
     private List<ProductItem> productItems = new ArrayList<>();
     @Transient
     private Customer customer;
+
+    public double getTotalAmount(){
+        double somme=0;
+        for(ProductItem productItem : productItems){
+            somme+=productItem.getAmount();
+        }
+        return somme;
+    }
 }
